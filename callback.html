@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Processando login...</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h2 id="callback-status">Processando autenticação...</h2>
+      <p id="callback-message">Aguarde, você será redirecionado em breve.</p>
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script>
+    (async () => {
+      try {
+        const tokens = await AuthService.handleCallback();
+        console.log("Tokens recebidos:", tokens);
+        // Redireciona para a página principal após sucesso
+        window.location.href = "/index.html";
+      } catch (err) {
+        document.getElementById("callback-status").textContent = "Erro na autenticação";
+        document.getElementById("callback-message").textContent = err.message;
+        console.error(err);
+      }
+    })();
+  </script>
+</body>
+</html>
