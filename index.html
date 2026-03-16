@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OIDC Client</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>OIDC Client — Spring Auth Server</h1>
+
+    <!-- Status bar -->
+    <div id="status-bar" class="status-bar hidden"></div>
+
+    <!-- Não autenticado -->
+    <div id="section-login" class="card hidden">
+      <h2>Você não está autenticado</h2>
+      <p>
+        Ao clicar em login, você será redirecionado para o
+        Authorization Server. Como o consentimento está habilitado,
+        será exibida uma tela para aprovação dos escopos solicitados.
+      </p>
+      <button id="btn-login" class="btn btn-primary">Fazer Login</button>
+    </div>
+
+    <!-- Autenticado -->
+    <div id="section-user" class="card hidden">
+      <h2>Autenticado com sucesso</h2>
+
+      <h3>Informações do Usuário</h3>
+      <div id="user-info" class="info-box"></div>
+
+      <h3>Access Token (completo)</h3>
+      <div id="access-token" class="token-box"></div>
+
+      <h3>Claims / UserInfo</h3>
+      <div id="token-claims" class="token-box"></div>
+
+      <h3>Refresh Token</h3>
+      <div id="refresh-token-status" class="info-box"></div>
+
+      <div class="actions">
+        <button id="btn-userinfo" class="btn btn-secondary">
+          Buscar UserInfo
+        </button>
+        <button id="btn-refresh" class="btn btn-secondary">
+          Renovar Token Manualmente
+        </button>
+        <button id="btn-logout" class="btn btn-danger">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
